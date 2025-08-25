@@ -281,7 +281,7 @@ const About = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10 hover:text-accent-foreground shadow-xl hover:shadow-2xl transition-shadow" 
+                className="border-accent-foreground text-accent hover:bg-accent-foreground/10 hover:text-accent-foreground shadow-xl hover:shadow-2xl transition-shadow" 
                 asChild
               >
                 <Link to="/services">Our Services</Link>

@@ -115,7 +115,7 @@ const Home = () => {
             <Button 
               variant="outline" 
               size="lg" 
-              className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground shadow-xl hover:shadow-2xl transition-shadow"
+              className="border-primary-foreground text-primary hover:bg-primary-foreground/20 hover:text-primary-foreground shadow-xl hover:shadow-2xl transition-shadow"
               asChild
             >
               <Link to="/contact">Get Started</Link>

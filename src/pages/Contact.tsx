@@ -333,7 +333,7 @@ const Contact = () => {
               Find Us Here
             </h2>
             <p className="text-xl text-muted-foreground">
-              Located in the heart of Koboko District, Northern Uganda
+               Nairobi Kasarani and kampala, Uganda
             </p>
           </motion.div>
           
@@ -350,11 +350,11 @@ const Contact = () => {
               <MapPin className="mx-auto mb-4 text-primary" size={48} />
             </motion.div>
             <h3 className="text-2xl font-semibold text-foreground mb-4">
-              Koboko District Office
+             Nairobi Kasarani and kampala, Uganda
             </h3>
             <p className="text-lg text-muted-foreground mb-6">
-              Northern Uganda<br />
-              Near Koboko Town Council
+              Nairobi Kasarani &amp;<br />
+              Kampala, Uganda
             </p>
             <Button 
               variant="outline" 
@@ -362,7 +362,7 @@ const Contact = () => {
               asChild
             >
               <a 
-                href="https://maps.google.com/?q=Koboko,Uganda" 
+                href="https://maps.google.com/?q=kampala,Uganda" 
                 target="_blank" 
                 rel="noopener noreferrer"
               >

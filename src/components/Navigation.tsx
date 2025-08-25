@@ -11,7 +11,7 @@ const Navigation = () => {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
-    { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Projects', href: '/portfolio' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -25,7 +25,7 @@ const Navigation = () => {
             <div className="w-10 h-10 hero-gradient rounded-lg flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-xl">K</span>
             </div>
-            <span className="text-2xl font-bold text-foreground">Koboko</span>
+            <span className="text-2xl font-bold text-accent">Koboko Web & Architectural Solutions</span>
           </Link>
 
           {/* Desktop Navigation */}

@@ -15,6 +15,7 @@ import {
   Send,
   CheckCircle
 } from 'lucide-react';
+import { motion, easeOut } from 'framer-motion'; // Added framer-motion for advanced animations
 
 const Contact = () => {
   const { toast } = useToast();
@@ -87,33 +88,75 @@ const Contact = () => {
     'Consultation',
   ];
 
+  // Animation variants for staggering and reveals
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } }
+  };
+
+  const hoverVariants = {
+    hover: { scale: 1.05, transition: { duration: 0.3 } }
+  };
+
   return (
-    <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="py-20 hero-gradient text-primary-foreground">
+    <div className="min-h-screen pt-20 bg-gradient-to-br from-background via-secondary to-background">
+      {/* Hero Section with enhanced gradient and animations */}
+      <motion.section 
+        className="py-20 bg-gradient-to-r from-primary to-accent text-primary-foreground"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center animate-fade-in">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <motion.div className="max-w-4xl mx-auto text-center" variants={containerVariants}>
+            <motion.h1 
+              className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-xl"
+              variants={itemVariants}
+            >
               Get In Touch
-            </h1>
-            <p className="text-xl md:text-2xl leading-relaxed">
+            </motion.h1>
+            <motion.p 
+              className="text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto"
+              variants={itemVariants}
+            >
               Ready to start your project? We'd love to hear from you. 
               Send us a message and we'll respond as soon as possible.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Contact Form and Info */}
-      <section className="py-20 bg-background">
+      <motion.section 
+        className="py-20 bg-background/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-12" variants={containerVariants}>
             {/* Contact Form */}
-            <div className="animate-slide-up">
-              <Card className="elegant-shadow">
+            <motion.div variants={itemVariants}>
+              <Card className="shadow-xl border-none bg-white dark:bg-secondary/80 rounded-2xl overflow-hidden">
                 <CardHeader>
                   <CardTitle className="text-2xl flex items-center">
-                    <MessageSquare className="mr-3 text-primary" size={28} />
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <MessageSquare className="mr-3 text-primary" size={28} />
+                    </motion.div>
                     Send Us a Message
                   </CardTitle>
                   <CardDescription className="text-lg">
@@ -123,7 +166,7 @@ const Contact = () => {
                 <CardContent>
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
+                      <motion.div className="space-y-2" variants={itemVariants}>
                         <Label htmlFor="name">Full Name *</Label>
                         <Input
                           id="name"
@@ -132,8 +175,8 @@ const Contact = () => {
                           onChange={(e) => handleChange('name', e.target.value)}
                           required
                         />
-                      </div>
-                      <div className="space-y-2">
+                      </motion.div>
+                      <motion.div className="space-y-2" variants={itemVariants}>
                         <Label htmlFor="email">Email Address *</Label>
                         <Input
                           id="email"
@@ -143,11 +186,11 @@ const Contact = () => {
                           onChange={(e) => handleChange('email', e.target.value)}
                           required
                         />
-                      </div>
+                      </motion.div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
+                      <motion.div className="space-y-2" variants={itemVariants}>
                         <Label htmlFor="phone">Phone Number</Label>
                         <Input
                           id="phone"
@@ -155,8 +198,8 @@ const Contact = () => {
                           value={formData.phone}
                           onChange={(e) => handleChange('phone', e.target.value)}
                         />
-                      </div>
-                      <div className="space-y-2">
+                      </motion.div>
+                      <motion.div className="space-y-2" variants={itemVariants}>
                         <Label htmlFor="service">Service Required</Label>
                         <Select value={formData.service} onValueChange={(value) => handleChange('service', value)}>
                           <SelectTrigger>
@@ -170,10 +213,10 @@ const Contact = () => {
                             ))}
                           </SelectContent>
                         </Select>
-                      </div>
+                      </motion.div>
                     </div>
 
-                    <div className="space-y-2">
+                    <motion.div className="space-y-2" variants={itemVariants}>
                       <Label htmlFor="message">Message *</Label>
                       <Textarea
                         id="message"
@@ -183,19 +226,26 @@ const Contact = () => {
                         onChange={(e) => handleChange('message', e.target.value)}
                         required
                       />
-                    </div>
+                    </motion.div>
 
-                    <Button type="submit" variant="hero" size="lg" className="w-full">
-                      Send Message <Send className="ml-2" size={20} />
-                    </Button>
+                    <motion.div variants={itemVariants}>
+                      <Button 
+                        type="submit" 
+                        variant="hero" 
+                        size="lg" 
+                        className="w-full shadow-xl hover:shadow-2xl transition-shadow"
+                      >
+                        Send Message <Send className="ml-2" size={20} />
+                      </Button>
+                    </motion.div>
                   </form>
                 </CardContent>
               </Card>
-            </div>
+            </motion.div>
 
             {/* Contact Information */}
-            <div className="space-y-8 animate-slide-up">
-              <div>
+            <motion.div className="space-y-8" variants={itemVariants}>
+              <motion.div variants={itemVariants}>
                 <h2 className="text-3xl font-bold text-foreground mb-6">
                   Contact Information
                 </h2>
@@ -203,71 +253,102 @@ const Contact = () => {
                   We're here to help you bring your vision to life. Reach out to us 
                   through any of the following channels.
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <motion.div 
+                className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+                variants={containerVariants}
+              >
                 {contactInfo.map((info, index) => (
-                  <Card key={index} className="hover:scale-105 smooth-transition elegant-shadow">
-                    <CardContent className="p-6">
-                      <info.icon className="mb-4 text-primary" size={32} />
-                      <h3 className="font-semibold text-foreground mb-2">{info.title}</h3>
-                      <p className="text-foreground font-medium">{info.details}</p>
-                      <p className="text-muted-foreground text-sm">{info.subDetails}</p>
-                    </CardContent>
-                  </Card>
+                  <motion.div
+                    key={index}
+                    variants={itemVariants}
+                    whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
+                  >
+                    <Card className="shadow-xl border-none bg-white dark:bg-secondary/80 rounded-2xl">
+                      <CardContent className="p-6">
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 0.5, delay: index * 0.2 }}
+                        >
+                          <info.icon className="mb-4 text-primary" size={32} />
+                        </motion.div>
+                        <h3 className="font-semibold text-foreground mb-2">{info.title}</h3>
+                        <p className="text-foreground font-medium">{info.details}</p>
+                        <p className="text-muted-foreground text-sm">{info.subDetails}</p>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
 
               {/* Why Choose Us */}
-              <Card className="hero-gradient text-primary-foreground">
-                <CardHeader>
-                  <CardTitle className="text-2xl">Why Choose Us?</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle size={20} className="text-accent mt-1" />
-                      <div>
-                        <h4 className="font-semibold">Fast Response Time</h4>
-                        <p className="text-primary-foreground/80">We respond to all inquiries within 24 hours</p>
-                      </div>
+              <motion.div variants={itemVariants}>
+                <Card className="bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-2xl shadow-xl">
+                  <CardHeader>
+                    <CardTitle className="text-2xl">Why Choose Us?</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { title: 'Fast Response Time', desc: 'We respond to all inquiries within 24 hours' },
+                        { title: 'Expert Team', desc: 'Experienced professionals in both web and architecture' },
+                        { title: 'Quality Guarantee', desc: 'We ensure all projects meet the highest standards' }
+                      ].map((item, index) => (
+                        <motion.div 
+                          key={index}
+                          className="flex items-start space-x-3"
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.3, delay: index * 0.1 }}
+                        >
+                          <CheckCircle size={20} className="text-white mt-1" />
+                          <div>
+                            <h4 className="font-semibold">{item.title}</h4>
+                            <p className="text-primary-foreground/80">{item.desc}</p>
+                          </div>
+                        </motion.div>
+                      ))}
                     </div>
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle size={20} className="text-accent mt-1" />
-                      <div>
-                        <h4 className="font-semibold">Expert Team</h4>
-                        <p className="text-primary-foreground/80">Experienced professionals in both web and architecture</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start space-x-3">
-                      <CheckCircle size={20} className="text-accent mt-1" />
-                      <div>
-                        <h4 className="font-semibold">Quality Guarantee</h4>
-                        <p className="text-primary-foreground/80">We ensure all projects meet the highest standards</p>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Map Section */}
-      <section className="py-20 bg-secondary">
+      {/* Map Section with animated map pin */}
+      <motion.section 
+        className="py-20 bg-secondary/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 animate-slide-up">
+          <motion.div className="text-center mb-12" variants={itemVariants}>
             <h2 className="text-4xl font-bold text-foreground mb-4">
               Find Us Here
             </h2>
             <p className="text-xl text-muted-foreground">
               Located in the heart of Koboko District, Northern Uganda
             </p>
-          </div>
+          </motion.div>
           
-          <div className="bg-muted rounded-2xl p-8 text-center animate-scale-in">
-            <MapPin className="mx-auto mb-4 text-primary" size={48} />
+          <motion.div 
+            className="bg-primary/20 backdrop-blur-sm rounded-2xl p-8 text-center" // Glassmorphism effect
+            variants={itemVariants}
+            whileHover={hoverVariants.hover}
+          >
+            <motion.div
+              initial={{ y: -20 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.5, repeat: Infinity, repeatType: 'reverse' }}
+            >
+              <MapPin className="mx-auto mb-4 text-primary" size={48} />
+            </motion.div>
             <h3 className="text-2xl font-semibold text-foreground mb-4">
               Koboko District Office
             </h3>
@@ -275,7 +356,11 @@ const Contact = () => {
               Northern Uganda<br />
               Near Koboko Town Council
             </p>
-            <Button variant="outline" asChild>
+            <Button 
+              variant="outline" 
+              className="shadow-md hover:shadow-lg transition-shadow"
+              asChild
+            >
               <a 
                 href="https://maps.google.com/?q=Koboko,Uganda" 
                 target="_blank" 
@@ -284,9 +369,9 @@ const Contact = () => {
                 View on Google Maps
               </a>
             </Button>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

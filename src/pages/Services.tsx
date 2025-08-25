@@ -12,6 +12,7 @@ import {
   ArrowRight,
   CheckCircle
 } from 'lucide-react';
+import { motion, easeOut } from 'framer-motion'; // Added framer-motion for advanced animations
 
 const Services = () => {
   const webServices = [
@@ -91,137 +92,252 @@ const Services = () => {
     },
   ];
 
+  // Animation variants for staggering and reveals
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } }
+  };
+
+  const hoverVariants = {
+    hover: { scale: 1.05, transition: { duration: 0.3 } }
+  };
+
   return (
-    <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="py-20 hero-gradient text-primary-foreground">
+    <div className="min-h-screen pt-20 bg-gradient-to-br from-background via-secondary to-background">
+      {/* Hero Section with enhanced gradient and animations */}
+      <motion.section 
+        className="py-20 bg-gradient-to-r from-primary to-accent text-primary-foreground"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center animate-fade-in">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <motion.div className="max-w-4xl mx-auto text-center" variants={containerVariants}>
+            <motion.h1 
+              className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-xl"
+              variants={itemVariants}
+            >
               Our Services
-            </h1>
-            <p className="text-xl md:text-2xl leading-relaxed">
+            </motion.h1>
+            <motion.p 
+              className="text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto"
+              variants={itemVariants}
+            >
               Comprehensive web development and architectural design solutions 
               tailored to your unique needs and vision.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Web Development Services */}
-      <section className="py-20 bg-background">
+      {/* Web Development Services with modern card design and animations */}
+      <motion.section 
+        className="py-20 bg-background/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-slide-up">
+          <motion.div className="text-center mb-16" variants={itemVariants}>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               Web Development Services
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Creating digital experiences that engage, convert, and grow your business online.
             </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          </motion.div>
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+            variants={containerVariants}
+          >
             {webServices.map((service, index) => (
-              <Card key={index} className="group hover:scale-105 smooth-transition elegant-shadow animate-scale-in">
-                <CardHeader>
-                  <service.icon className="mb-4 text-primary" size={40} />
-                  <CardTitle className="text-2xl">{service.title}</CardTitle>
-                  <CardDescription className="text-lg">
-                    {service.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-muted-foreground">
-                        <CheckCircle size={16} className="mr-2 text-primary" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
+              >
+                <Card className="group shadow-xl border-none bg-white dark:bg-secondary/80 rounded-2xl overflow-hidden">
+                  <CardHeader>
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.5, delay: index * 0.2 }}
+                    >
+                      <service.icon className="mb-4 text-primary" size={40} />
+                    </motion.div>
+                    <CardTitle className="text-2xl">{service.title}</CardTitle>
+                    <CardDescription className="text-lg">
+                      {service.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {service.features.map((feature, idx) => (
+                        <motion.li 
+                          key={idx} 
+                          className="flex items-center text-muted-foreground"
+                          initial={{ x: -20, opacity: 0 }}
+                          animate={{ x: 0, opacity: 1 }}
+                          transition={{ duration: 0.3, delay: idx * 0.1 }}
+                        >
+                          <CheckCircle size={16} className="mr-2 text-primary" />
+                          {feature}
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Architectural Services */}
-      <section className="py-20 bg-secondary">
+      {/* Architectural Services with enhanced animations */}
+      <motion.section 
+        className="py-20 bg-secondary/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-slide-up">
+          <motion.div className="text-center mb-16" variants={itemVariants}>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               Architectural Design Services
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Innovative architectural solutions that blend functionality with aesthetic appeal.
             </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          </motion.div>
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+            variants={containerVariants}
+          >
             {archServices.map((service, index) => (
-              <Card key={index} className="group hover:scale-105 smooth-transition elegant-shadow animate-scale-in">
-                <CardHeader>
-                  <service.icon className="mb-4 text-primary" size={40} />
-                  <CardTitle className="text-2xl">{service.title}</CardTitle>
-                  <CardDescription className="text-lg">
-                    {service.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-muted-foreground">
-                        <CheckCircle size={16} className="mr-2 text-primary" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+              <motion.div
+                key={index}
+                variants={itemVariants}
+                whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
+              >
+                <Card className="group shadow-xl border-none bg-white dark:bg-secondary/80 rounded-2xl overflow-hidden">
+                  <CardHeader>
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.5, delay: index * 0.2 }}
+                    >
+                      <service.icon className="mb-4 text-primary" size={40} />
+                    </motion.div>
+                    <CardTitle className="text-2xl">{service.title}</CardTitle>
+                    <CardDescription className="text-lg">
+                      {service.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {service.features.map((feature, idx) => (
+                        <motion.li 
+                          key={idx} 
+                          className="flex items-center text-muted-foreground"
+                          initial={{ x: -20, opacity: 0 }}
+                          animate={{ x: 0, opacity: 1 }}
+                          transition={{ duration: 0.3, delay: idx * 0.1 }}
+                        >
+                          <CheckCircle size={16} className="mr-2 text-primary" />
+                          {feature}
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Process Section */}
-      <section className="py-20 bg-background">
+      {/* Process Section with animated steps */}
+      <motion.section 
+        className="py-20 bg-background/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-slide-up">
+          <motion.div className="text-center mb-16" variants={itemVariants}>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               Our Process
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               A proven methodology that ensures successful project delivery from concept to completion.
             </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          </motion.div>
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            variants={containerVariants}
+          >
             {process.map((step, index) => (
-              <div key={index} className="text-center group animate-scale-in">
-                <div className="w-16 h-16 hero-gradient rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 smooth-transition">
+              <motion.div 
+                key={index} 
+                className="text-center group"
+                variants={itemVariants}
+                whileHover={hoverVariants.hover}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center mx-auto mb-4"
+                  initial={{ rotate: 0 }}
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.5 }}
+                >
                   <span className="text-2xl font-bold text-primary-foreground">{step.step}</span>
-                </div>
+                </motion.div>
                 <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{step.description}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* CTA Section */}
-      <section className="py-20 accent-gradient text-accent-foreground">
+      {/* CTA Section with animated buttons */}
+      <motion.section 
+        className="py-20 bg-gradient-to-r from-accent to-primary text-accent-foreground"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto animate-slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+          <motion.div className="max-w-3xl mx-auto" variants={containerVariants}>
+            <motion.h2 
+              className="text-4xl md:text-5xl font-bold mb-6"
+              variants={itemVariants}
+            >
               Ready to Start Your Project?
-            </h2>
-            <p className="text-xl mb-8">
+            </motion.h2>
+            <motion.p 
+              className="text-xl mb-8"
+              variants={itemVariants}
+            >
               Let's discuss your requirements and create a solution that exceeds your expectations.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="lg" asChild>
+            </motion.p>
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              variants={itemVariants}
+            >
+              <Button variant="hero" size="lg" className="shadow-xl hover:shadow-2xl transition-shadow" asChild>
                 <Link to="/contact">
                   Get Started <ArrowRight className="ml-2" size={20} />
                 </Link>
@@ -229,15 +345,15 @@ const Services = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground hover:text-accent" 
+                className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10 hover:text-accent-foreground shadow-xl hover:shadow-2xl transition-shadow" 
                 asChild
               >
                 <Link to="/portfolio">View Portfolio</Link>
               </Button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

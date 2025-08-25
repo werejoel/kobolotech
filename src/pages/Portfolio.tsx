@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, ArrowRight } from 'lucide-react';
+import { motion, easeOut } from 'framer-motion'; // Added framer-motion for advanced animations
 import project1 from '@/assets/project-1.jpg';
 import project2 from '@/assets/project-2.jpg';
 import project3 from '@/assets/project-3.jpg';
@@ -84,126 +85,215 @@ const Portfolio = () => {
     { id: 'architecture', name: 'Architecture' },
   ];
 
+  // Animation variants for staggering and reveals
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } }
+  };
+
+  const hoverVariants = {
+    hover: { scale: 1.05, transition: { duration: 0.3 } }
+  };
+
   return (
-    <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="py-20 hero-gradient text-primary-foreground">
+    <div className="min-h-screen pt-20 bg-gradient-to-br from-background via-secondary to-background">
+      {/* Hero Section with enhanced gradient and animations */}
+      <motion.section 
+        className="py-20 bg-gradient-to-r from-primary to-accent text-primary-foreground"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center animate-fade-in">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <motion.div className="max-w-4xl mx-auto text-center" variants={containerVariants}>
+            <motion.h1 
+              className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-xl"
+              variants={itemVariants}
+            >
               Our Portfolio
-            </h1>
-            <p className="text-xl md:text-2xl leading-relaxed">
+            </motion.h1>
+            <motion.p 
+              className="text-xl md:text-2xl leading-relaxed max-w-3xl mx-auto"
+              variants={itemVariants}
+            >
               Explore our collection of successful projects showcasing our expertise 
               in web development and architectural design.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Filter Section */}
-      <section className="py-12 bg-background border-b border-border">
+      {/* Filter Section with animated buttons */}
+      <motion.section 
+        className="py-12 bg-background/90 border-b border-border"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap justify-center gap-4 animate-slide-up">
+          <motion.div 
+            className="flex flex-wrap justify-center gap-4"
+            variants={containerVariants}
+          >
             {categories.map((category) => (
-              <Button
+              <motion.div
                 key={category.id}
-                variant={filter === category.id ? 'hero' : 'outline'}
-                onClick={() => setFilter(category.id)}
-                className="smooth-transition"
+                variants={itemVariants}
+                whileHover={{ scale: 1.1, transition: { duration: 0.3 } }}
               >
-                {category.name}
-              </Button>
+                <Button
+                  variant={filter === category.id ? 'hero' : 'outline'}
+                  onClick={() => setFilter(category.id)}
+                  className="shadow-md hover:shadow-lg transition-shadow"
+                >
+                  {category.name}
+                </Button>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Projects Grid */}
-      <section className="py-20 bg-background">
+      {/* Projects Grid with enhanced card animations */}
+      <motion.section 
+        className="py-20 bg-background/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            variants={containerVariants}
+          >
             {filteredProjects.map((project, index) => (
-              <Card 
-                key={project.id} 
-                className="group hover:scale-105 smooth-transition elegant-shadow animate-scale-in overflow-hidden"
-                style={{ animationDelay: `${index * 0.1}s` }}
+              <motion.div
+                key={project.id}
+                variants={itemVariants}
+                whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
               >
-                <div className="aspect-video overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 smooth-transition"
-                  />
-                </div>
-                <CardHeader>
-                  <div className="flex justify-between items-start mb-2">
-                    <Badge variant="secondary" className="text-xs">
-                      {project.category}
-                    </Badge>
-                    <span className="text-sm text-muted-foreground">{project.year}</span>
+                <Card className="group shadow-xl border-none bg-white dark:bg-secondary/80 rounded-2xl overflow-hidden">
+                  <div className="aspect-video overflow-hidden">
+                    <motion.img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover"
+                      initial={{ scale: 1 }}
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                    />
                   </div>
-                  <CardTitle className="text-xl">{project.title}</CardTitle>
-                  <CardDescription className="text-base">
-                    {project.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag, idx) => (
-                      <Badge key={idx} variant="outline" className="text-xs">
-                        {tag}
+                  <CardHeader>
+                    <div className="flex justify-between items-start mb-2">
+                      <Badge variant="secondary" className="text-xs">
+                        {project.category}
                       </Badge>
-                    ))}
-                  </div>
-                  <Button variant="ghost" className="group-hover:text-primary p-0" asChild>
-                    <Link to={`/portfolio/${project.id}`}>
-                      View Details <ExternalLink className="ml-2" size={16} />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+                      <span className="text-sm text-muted-foreground">{project.year}</span>
+                    </div>
+                    <CardTitle className="text-xl">{project.title}</CardTitle>
+                    <CardDescription className="text-base">
+                      {project.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.tags.map((tag, idx) => (
+                        <motion.div
+                          key={idx}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.3, delay: idx * 0.1 }}
+                        >
+                          <Badge variant="outline" className="text-xs">
+                            {tag}
+                          </Badge>
+                        </motion.div>
+                      ))}
+                    </div>
+                    <Button variant="ghost" className="group-hover:text-primary transition-colors p-0" asChild>
+                      <Link to={`/portfolio/${project.id}`}>
+                        View Details <ExternalLink className="ml-2" size={16} />
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Stats Section */}
-      <section className="py-20 bg-secondary">
+      {/* Stats Section with individual item animations */}
+      <motion.section 
+        className="py-20 bg-secondary/90"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="animate-fade-in">
-              <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-muted-foreground">Projects Completed</div>
-            </div>
-            <div className="animate-fade-in">
-              <div className="text-4xl font-bold text-primary mb-2">25+</div>
-              <div className="text-muted-foreground">Happy Clients</div>
-            </div>
-            <div className="animate-fade-in">
-              <div className="text-4xl font-bold text-primary mb-2">5+</div>
-              <div className="text-muted-foreground">Years Experience</div>
-            </div>
-            <div className="animate-fade-in">
-              <div className="text-4xl font-bold text-primary mb-2">100%</div>
-              <div className="text-muted-foreground">Client Satisfaction</div>
-            </div>
-          </div>
+          <motion.div 
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+            variants={containerVariants}
+          >
+            {[
+              { value: '50+', label: 'Projects Completed' },
+              { value: '25+', label: 'Happy Clients' },
+              { value: '5+', label: 'Years Experience' },
+              { value: '100%', label: 'Client Satisfaction' }
+            ].map((stat, index) => (
+              <motion.div 
+                key={index}
+                className="bg-primary/20 backdrop-blur-sm rounded-2xl p-8 shadow-lg" // Glassmorphism effect
+                variants={itemVariants}
+                whileHover={hoverVariants.hover}
+              >
+                <div className="text-4xl font-bold text-primary mb-2">{stat.value}</div>
+                <div className="text-muted-foreground">{stat.label}</div>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* CTA Section */}
-      <section className="py-20 accent-gradient text-accent-foreground">
+      {/* CTA Section with animated buttons */}
+      <motion.section 
+        className="py-20 bg-gradient-to-r from-accent to-primary text-accent-foreground"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={containerVariants}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto animate-slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+          <motion.div className="max-w-3xl mx-auto" variants={containerVariants}>
+            <motion.h2 
+              className="text-4xl md:text-5xl font-bold mb-6"
+              variants={itemVariants}
+            >
               Ready to Create Your Next Project?
-            </h2>
-            <p className="text-xl mb-8">
+            </motion.h2>
+            <motion.p 
+              className="text-xl mb-8"
+              variants={itemVariants}
+            >
               Join our satisfied clients and let us bring your vision to life with our proven expertise.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="lg" asChild>
+            </motion.p>
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              variants={itemVariants}
+            >
+              <Button variant="hero" size="lg" className="shadow-xl hover:shadow-2xl transition-shadow" asChild>
                 <Link to="/contact">
                   Start Your Project <ArrowRight className="ml-2" size={20} />
                 </Link>
@@ -211,15 +301,15 @@ const Portfolio = () => {
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground hover:text-accent" 
+                className="border-accent-foreground text-accent-foreground hover:bg-accent-foreground/10 hover:text-accent-foreground shadow-xl hover:shadow-2xl transition-shadow" 
                 asChild
               >
                 <Link to="/services">Our Services</Link>
               </Button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

@@ -41,7 +41,7 @@ const Footer = () => {
                 Services
               </Link>
               <Link to="/portfolio" className="block text-primary-foreground/80 hover:text-accent smooth-transition">
-                Portfolio
+                Projects
               </Link>
             </div>
           </div>

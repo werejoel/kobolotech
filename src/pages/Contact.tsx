@@ -54,20 +54,20 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email Us',
-      details: 'info@koboko.com',
+      details: 'koboko.it.engineering@gmail.com',
       subDetails: 'We reply within 24 hours',
     },
     {
       icon: Phone,
       title: 'Call Us',
-      details: '+256 700 123 456',
+      details: '+254103282066 & +256789251487',
       subDetails: 'Mon-Fri 8AM-6PM',
     },
     {
       icon: MapPin,
       title: 'Visit Us',
-      details: 'Koboko District',
-      subDetails: 'Northern Uganda',
+      details: 'Nairobi Kasarani and Kampala, Uganda',
+      subDetails: 'Kenya or Uganda',
     },
     {
       icon: Clock,
@@ -338,7 +338,7 @@ const Contact = () => {
           </motion.div>
           
           <motion.div 
-            className="bg-primary/20 backdrop-blur-sm rounded-2xl p-8 text-center" // Glassmorphism effect
+            className="bg-primary/20 backdrop-blur-sm rounded-2xl p-8 text-center"
             variants={itemVariants}
             whileHover={hoverVariants.hover}
           >
